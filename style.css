@@ -1200,3 +1200,609 @@
                     25px;
             }
         }
+
+
+
+        /* =====================================================
+   PAGE BOUNCE-IN ANIMATION
+===================================================== */
+
+.hero-content {
+    animation: pageBounceIn 0.9s cubic-bezier(.22, 1.2, .36, 1) both;
+}
+
+.game-preview {
+    animation: pageBounceInRight 1s cubic-bezier(.22, 1.2, .36, 1) 0.15s both;
+}
+
+.feature-card {
+    animation: pageBounceUp 0.8s cubic-bezier(.22, 1.2, .36, 1) both;
+}
+
+.feature-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.feature-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.feature-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.about-card {
+    animation: pageBounceUp 0.9s cubic-bezier(.22, 1.2, .36, 1) both;
+}
+
+
+/* =====================================================
+   FLOATING PIECES
+===================================================== */
+
+.floating-piece {
+    cursor: pointer;
+    user-select: none;
+
+    animation:
+        floatingBounce 3s ease-in-out infinite;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.floating-red {
+    animation-delay: 0s;
+}
+
+.floating-green {
+    animation-delay: 0.8s;
+}
+
+
+/* =====================================================
+   RIPPLE
+===================================================== */
+
+.floating-piece::after {
+    content: "";
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    left: 0;
+    top: 0;
+
+    border-radius: 50%;
+
+    border: 3px solid rgba(255, 255, 255, 0.8);
+
+    transform: scale(1);
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+.floating-piece.ripple::after {
+    animation: rippleEffect 0.65s ease-out;
+}
+
+
+/* =====================================================
+   KEYFRAMES
+===================================================== */
+
+@keyframes pageBounceIn {
+
+    0% {
+        opacity: 0;
+        transform: translateY(60px) scale(0.92);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(-8px) scale(1.02);
+    }
+
+    80% {
+        transform: translateY(3px) scale(0.99);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+@keyframes pageBounceInRight {
+
+    0% {
+        opacity: 0;
+        transform: translateX(80px) scale(0.85) rotate(8deg);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateX(-10px) scale(1.03) rotate(-2deg);
+    }
+
+    80% {
+        transform: translateX(4px) scale(0.99);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1) rotate(0);
+    }
+}
+
+
+@keyframes pageBounceUp {
+
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.94);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(-7px) scale(1.02);
+    }
+
+    85% {
+        transform: translateY(2px) scale(0.99);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+@keyframes floatingBounce {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(-4deg);
+    }
+}
+
+
+@keyframes rippleEffect {
+
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-content,
+    .game-preview,
+    .feature-card,
+    .about-card,
+    .floating-piece {
+        animation: none;
+    }
+}
+
+/* =====================================================
+   CARROM STYLE LANDING ANIMATION
+===================================================== */
+
+.carrom-arena {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    /* pointer-events: none; */
+    pointer-events: auto;
+
+    z-index: 1;
+}
+
+
+/* COIN */
+
+.carrom-coin {
+    position: absolute;
+
+    width: 28px;
+    height: 28px;
+
+    border-radius: 50%;
+
+    border: 2px solid rgba(255,255,255,0.75);
+
+    box-shadow:
+        inset 3px 3px 5px rgba(255,255,255,0.65),
+        inset -3px -3px 6px rgba(0,0,0,0.18),
+        0 7px 14px rgba(0,0,0,0.18);
+
+    opacity: 0.78;
+
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+
+    will-change: transform;
+}
+
+
+/* DIFFERENT COINS */
+
+.coin-red {
+    background: #ef4444;
+
+    left: 8%;
+    top: 30%;
+
+    animation:
+        carromMove1 8s linear infinite;
+}
+
+.coin-green {
+    background: #22c55e;
+
+    left: 78%;
+    top: 22%;
+
+    animation:
+        carromMove2 10s linear infinite;
+}
+
+.coin-blue {
+    background: #3b82f6;
+
+    left: 48%;
+    top: 75%;
+
+    animation:
+        carromMove3 9s linear infinite;
+}
+
+.coin-yellow {
+    background: #facc15;
+
+    left: 88%;
+    top: 70%;
+
+    animation:
+        carromMove4 11s linear infinite;
+}
+
+.coin-purple {
+    background: #8b5cf6;
+
+    left: 25%;
+    top: 80%;
+
+    animation:
+        carromMove5 12s linear infinite;
+}
+
+.coin-orange {
+    background: #f97316;
+
+    left: 60%;
+    top: 15%;
+
+    animation:
+        carromMove6 7s linear infinite;
+}
+
+.coin-black {
+    width: 34px;
+    height: 34px;
+
+    background: #111827;
+
+    left: 42%;
+    top: 35%;
+
+    animation:
+        carromMove7 13s linear infinite;
+}
+
+.coin-white {
+    background: #ffffff;
+
+    left: 15%;
+    top: 60%;
+
+    animation:
+        carromMove8 9s linear infinite;
+}
+
+.coin-pink {
+    width: 22px;
+    height: 22px;
+
+    background: #ec4899;
+
+    left: 70%;
+    top: 55%;
+
+    animation:
+        carromMove9 8s linear infinite;
+}
+
+.coin-cyan {
+    width: 20px;
+    height: 20px;
+
+    background: #06b6d4;
+
+    left: 35%;
+    top: 18%;
+
+    animation:
+        carromMove10 10s linear infinite;
+}
+
+
+/* =====================================================
+   CARROM MOVEMENTS
+===================================================== */
+
+@keyframes carromMove1 {
+
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    25% {
+        transform: translate(280px, 80px) rotate(180deg);
+    }
+
+    50% {
+        transform: translate(500px, -40px) rotate(360deg);
+    }
+
+    75% {
+        transform: translate(180px, 220px) rotate(540deg);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(720deg);
+    }
+}
+
+
+@keyframes carromMove2 {
+
+    0% {
+        transform: translate(0, 0);
+    }
+
+    30% {
+        transform: translate(-300px, 120px);
+    }
+
+    55% {
+        transform: translate(-500px, 260px);
+    }
+
+    80% {
+        transform: translate(-160px, 350px);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+
+@keyframes carromMove3 {
+
+    0% {
+        transform: translate(0, 0) rotate(0);
+    }
+
+    25% {
+        transform: translate(-220px, -180px) rotate(120deg);
+    }
+
+    50% {
+        transform: translate(-420px, -40px) rotate(240deg);
+    }
+
+    75% {
+        transform: translate(-100px, -280px) rotate(360deg);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(480deg);
+    }
+}
+
+
+@keyframes carromMove4 {
+
+    0% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(-280px, -120px);
+    }
+
+    50% {
+        transform: translate(-600px, 30px);
+    }
+
+    75% {
+        transform: translate(-350px, 250px);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+
+@keyframes carromMove5 {
+
+    0% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(250px, -150px);
+    }
+
+    50% {
+        transform: translate(500px, -260px);
+    }
+
+    75% {
+        transform: translate(700px, -80px);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+
+@keyframes carromMove6 {
+
+    0% {
+        transform: translate(0, 0);
+    }
+
+    30% {
+        transform: translate(-180px, 180px);
+    }
+
+    60% {
+        transform: translate(100px, 350px);
+    }
+
+    80% {
+        transform: translate(300px, 120px);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+
+@keyframes carromMove7 {
+
+    0% {
+        transform: translate(0, 0);
+    }
+
+    20% {
+        transform: translate(220px, -100px);
+    }
+
+    40% {
+        transform: translate(400px, 100px);
+    }
+
+    60% {
+        transform: translate(100px, 280px);
+    }
+
+    80% {
+        transform: translate(-220px, 120px);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+
+@keyframes carromMove8 {
+
+    0% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(250px, -80px);
+    }
+
+    50% {
+        transform: translate(420px, -250px);
+    }
+
+    75% {
+        transform: translate(100px, -350px);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+
+@keyframes carromMove9 {
+
+    0% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-300px, 180px);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+
+@keyframes carromMove10 {
+
+    0% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(180px, 140px);
+    }
+
+    50% {
+        transform: translate(350px, -100px);
+    }
+
+    75% {
+        transform: translate(-100px, -220px);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+
+/* Keep your actual content above the coins */
+
+.hero .container {
+    position: relative;
+    z-index: 10;
+}

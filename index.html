@@ -1,44 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0"
     >
-
     <title>Border Game</title>
-
     <meta
         name="description"
         content="Border Game - A fun and strategic board game. Play, challenge and enjoy."
     >
-
     <!-- Bootstrap 5 -->
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
         rel="stylesheet"
     >
-
     <!-- Bootstrap Icons -->
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
         rel="stylesheet"
     >
     <link rel="stylesheet" href="style.css">
-
 </head>
-
 
 <body>
 
-
-<!-- =========================================================
-     NAVBAR
-========================================================= -->
+    
 
 <nav
     class="navbar navbar-expand-lg fixed-top main-navbar"
@@ -162,7 +150,18 @@
 ========================================================= -->
 
 <section class="hero">
-
+<div class="carrom-arena" aria-hidden="true">
+    <span class="carrom-coin coin-red"></span>
+    <span class="carrom-coin coin-green"></span>
+    <span class="carrom-coin coin-blue"></span>
+    <span class="carrom-coin coin-yellow"></span>
+    <span class="carrom-coin coin-purple"></span>
+    <span class="carrom-coin coin-orange"></span>
+    <span class="carrom-coin coin-black"></span>
+    <span class="carrom-coin coin-white"></span>
+    <span class="carrom-coin coin-pink"></span>
+    <span class="carrom-coin coin-cyan"></span>
+</div>
     <div class="container position-relative">
 
         <div class="row align-items-center g-5">
@@ -325,6 +324,8 @@
 >
 
     <div class="container">
+
+        
 
 
         <div
@@ -583,13 +584,13 @@
 
 
             <a
-                href="mailto:YOUR_EMAIL@example.com"
+                href="mailto:boardgame@sreebala.in"
                 class="btn play-btn mt-3"
             >
 
                 <i class="bi bi-envelope me-2"></i>
 
-                Contact Us
+                Contact Us <h2>859 00 12 123 or  boardgame@sreebala.in </h2>
 
             </a>
 
@@ -635,13 +636,7 @@
         </p>
 
 
-        <small>
-
-            Made with
-            <span class="text-danger">♥</span>
-            for players.
-
-        </small>
+       <small>Made in Sreebala💙</small>
 
     </div>
 
@@ -656,7 +651,98 @@
 <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
 ></script>
+<script>
+document.querySelectorAll(".floating-piece").forEach(piece => {
 
+    piece.addEventListener("click", function () {
+
+        this.classList.remove("ripple");
+
+        // Restart ripple animation
+        void this.offsetWidth;
+
+        this.classList.add("ripple");
+
+        // Small bounce on tap
+        this.animate(
+            [
+                { transform: "scale(1)" },
+                { transform: "scale(1.18)" },
+                { transform: "scale(0.96)" },
+                { transform: "scale(1)" }
+            ],
+            {
+                duration: 350,
+                easing: "cubic-bezier(.22, 1.2, .36, 1)"
+            }
+        );
+
+        setTimeout(() => {
+            this.classList.remove("ripple");
+        }, 700);
+    });
+
+});
+
+
+
+document.querySelectorAll(".carrom-coin").forEach(coin => {
+
+    coin.addEventListener("click", function () {
+
+        /* Ripple */
+        const ripple = document.createElement("span");
+
+        ripple.style.position = "absolute";
+        ripple.style.inset = "-5px";
+        ripple.style.border = "3px solid rgba(255,255,255,0.9)";
+        ripple.style.borderRadius = "50%";
+        ripple.style.pointerEvents = "none";
+
+        this.appendChild(ripple);
+
+        ripple.animate(
+            [
+                {
+                    transform: "scale(0.8)",
+                    opacity: 0.9
+                },
+                {
+                    transform: "scale(2.5)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 650,
+                easing: "ease-out"
+            }
+        );
+
+        setTimeout(() => {
+            ripple.remove();
+        }, 650);
+
+
+        /* Coin hit bounce */
+        this.animate(
+            [
+                { transform: "scale(1)" },
+                { transform: "scale(1.35)" },
+                { transform: "scale(0.9)" },
+                { transform: "scale(1)" }
+            ],
+            {
+                duration: 350,
+                easing: "cubic-bezier(.22,1.2,.36,1)"
+            }
+        );
+    });
+
+});
+
+
+
+</script>
 
 </body>
 
